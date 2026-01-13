@@ -1,0 +1,25 @@
+{
+    "name": "K8s S3 Experiment",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "features": {
+        // 1. Enable Docker (required for k3d)
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+        // 2. Install kubectl and Helm
+        "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+            "version": "latest",
+            "minikube": "none"
+        }
+    },
+    // 3. Script to install k3d (lightweight kubernetes)
+    "postCreateCommand": "curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-kubernetes-tools.vscode-kubernetes-tools",
+                "redhat.vscode-yaml"
+            ]
+        }
+    }
+}
